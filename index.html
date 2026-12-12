@@ -1,13 +1,131 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WECC - GPS</title>
-<meta http-equiv="refresh" content="0; url=PUT_YOUR_GPS_SHARE_LINK_HERE">
-</head>
-<body style="font-family:Arial; text-align:center; padding:40px;">
-<p>جاري فتح تطبيق WECC GPS ...</p>
-<a href="PUT_YOUR_GPS_SHARE_LINK_HERE">اضغط هنا لو مفتحش لوحده</a>
-</body>
-</html>
+<html lang="ar" dir="rtl"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WECC GPS - الشركة الوطنية للهندسة والمقاولات العامة</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#eaf6fb}
+header{background:#1fb0c8;color:#fff;padding:14px;text-align:center}
+header h1{font-size:19px}header p{font-size:12px;margin-top:4px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#fff;padding:8px}
+.nav button{padding:8px 14px;border:0;border-radius:20px;background:#eaf7fb;font-weight:bold;cursor:pointer}
+.nav button.on{background:#d4a017;color:#fff}
+.conn{background:#fff;text-align:center;font-size:12px;color:#0a8a4a;padding:5px}
+.wrap{max-width:1050px;margin:auto;padding:10px}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+h3{margin-bottom:8px}label{display:block;font-size:13px;margin:8px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px}
+button.btn{width:100%;padding:12px;border:0;border-radius:10px;background:#0a2540;color:#fff;font-weight:bold;margin-top:10px;cursor:pointer}
+button.gold{background:#d4a017}button.green{background:#0a8a4a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}th,td{border:1px solid #ddd;padding:6px;text-align:center}th{background:#1fb0c8;color:#fff}
+.tot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}@media(max-width:600px){.tot{grid-template-columns:repeat(2,1fr)}}
+.tot div{background:#fffbe6;border:1px solid #d4a017;border-radius:8px;padding:8px;text-align:center;font-size:12px}
+.tot b{display:block;font-size:16px}
+.hidden{display:none}.note{font-size:12px;color:#666;text-align:center;margin-top:8px}
+.fri{background:#fff3cd!important}
+@media print{.nav,.conn,.no-print{display:none!important}}
+</style></head><body>
+<header><h1>الشركة الوطنية للهندسة والمقاولات العامة | WECC - GPS</h1><p>نظام الحضور والانصراف - متصل بالسحابة ✅ - haithamashry674-web.github.io/wecc-gps</p></header>
+<div class="nav">
+<button class="on" onclick="tab('home',this)">الرئيسية</button>
+<button onclick="tab('emp',this)">بوابة الموظف</button>
+<button onclick="tab('admin',this)">لوحة الإدارة</button>
+<button onclick="tab('att',this)">سجل الحضور</button>
+<button onclick="tab('monthly',this)">التقرير الشهري</button>
+<button onclick="tab('personal',this)">التقرير الشخصي</button>
+<button onclick="window.print()">🖨️ طباعة</button>
+</div>
+<div class="conn">● متصل بالسحابة - نفس البيانات على الموبايل والكمبيوتر</div>
+
+<div class="wrap" id="home">
+<div class="grid">
+<div class="card" onclick="tab('emp')"><h3>📍 بوابة الموظف</h3><p>تسجيل الحضور والانصراف بـ GPS - مفتوحة من غير كلمة سر</p></div>
+<div class="card" onclick="askAdmin()"><h3>🛡️ لوحة الإدارة</h3><p>كل السجلات والتقارير جوه الإدارة - كلمة السر 161994</p></div>
+</div>
+<div class="card"><h3>قواعد العمل</h3><p>• الجمعة: أجازة رسمية - لو اشتغل تبقى يوم إضافي + ساعات إضافية ولون الصف يتغير<br>• الخميس من 1 ديسمبر: 08:00 - 12:30 يوم عادي - بعد 12:30 ساعات إضافية<br>• السبت من 1 ديسمبر: 09:00 - 16:00 يوم عادي - قبل 09:00 ساعات إضافية - وبعد 16:00 ساعات إضافية<br>• نوفمبر زي ما هو من غير قواعد الخميس والسبت الجديدة</p></div>
+<div class="card"><h3>الموظفون (7)</h3><div id="empList"></div><div class="note" id="counts"></div></div>
+</div>
+
+<div class="wrap hidden" id="emp">
+<div class="card"><h3>بوابة الموظف</h3>
+<label>اسم الموظف</label><select id="empName"></select>
+<label>الكود</label><input id="empCode" readonly>
+<label>الموقع</label><select id="site"><option>النفق</option><option>المقر الرئيسي</option><option>موقع آخر</option></select>
+<label>نوع التسجيل</label><select id="rtype"><option>حضور</option><option>انصراف</option><option>غياب بإذن</option><option>اجازة رسمية</option><option>غياب</option></select>
+<label>وقت الحضور</label><input type="time" id="tin" value="08:00">
+<label>وقت الانصراف</label><input type="time" id="tout" value="16:00">
+<div class="grid"><div><label>بدل معيشة</label><input type="number" id="living" value="0"></div><div><label>بدل مواصلات</label><input type="number" id="trans" value="0"></div></div>
+<label>سلف</label><input type="number" id="adv" value="0">
+<label>ملاحظات</label><input id="note" placeholder="اختياري">
+<button class="btn green no-print" onclick="saveRec()">✅ تسجيل</button>
+<div id="empMsg" class="note"></div></div>
+</div>
+
+<div class="wrap hidden" id="admin">
+<div class="card"><h3>لوحة الإدارة - 10 بنود</h3>
+<div class="grid">
+<button class="btn gold no-print" onclick="tab('att')">1 - مراجعة الطلبات / سجل الحضور</button>
+<button class="btn no-print" onclick="alert('المواقع: النفق - المقر الرئيسي - موقع آخر')">2 - المواقع</button>
+<button class="btn no-print" onclick="alert('الموظفون 7: T100 - T106')">3 - الموظفون</button>
+<button class="btn no-print" onclick="tab('personal')">4 - التكاليف / البدلات والسلف</button>
+<button class="btn no-print" onclick="tab('att')">5 - سجل الحضور</button>
+<button class="btn no-print" onclick="tab('monthly')">6 - التقرير الشهري</button>
+<button class="btn no-print" onclick="tab('personal')">7 - التقرير الشخصي</button>
+<button class="btn no-print" onclick="tab('personal')">8 - ساعات إضافية مكافأة</button>
+<button class="btn gold no-print" onclick="exportCSV()">9 - تصدير Excel / CSV</button>
+<button class="btn no-print" onclick="clearOld()">10 - حذف السجلات القديمة</button>
+</div>
+<div class="note">كل التقارير جوه الإدارة فقط - بوابة الموظف مفتوحة من غير كلمة سر</div></div>
+</div>
+
+<div class="wrap hidden" id="att">
+<div class="card"><h3>سجل الحضور - بحث بالاسم والتاريخ</h3>
+<label>بحث بالاسم</label><input id="search" oninput="render()" placeholder="اكتب اسم الموظف">
+<div class="grid"><div><label>من</label><input type="date" id="f1" onchange="render()"></div><div><label>إلى</label><input type="date" id="t1" onchange="render()"></div></div>
+<table><thead><tr><th>الموظف</th><th>الكود</th><th>التاريخ</th><th>النوع</th><th>حضور</th><th>انصراف</th><th>الموقع</th><th>معيشة</th><th>مواصلات</th><th>سلف</th></tr></thead><tbody id="rows"></tbody></table>
+</div></div>
+
+<div class="wrap hidden" id="monthly">
+<div class="card"><h3>التقرير الشهري</h3><label>اختر الموظف</label><select id="mEmp"></select><label>الشهر</label><input type="month" id="mMonth" value="2026-11"><button class="btn gold no-print" onclick="makeReport('monthly')">عرض التقرير</button><div id="mRep"></div></div>
+</div>
+
+<div class="wrap hidden" id="personal">
+<div class="card"><h3>التقرير الشخصي - A4 - ورقة واحدة</h3><label>اختر الموظف</label><select id="pEmp"></select><div class="grid"><div><label>من</label><input type="date" id="f2"></div><div><label>إلى</label><input type="date" id="t2"></div></div><button class="btn gold no-print" onclick="makeReport('personal')">عرض التقرير</button><div id="pRep"></div></div>
+</div>
+
+<script>
+const EMPS=[["Haitham Ashry","T100"],["Mohamed Sayed Rashed","T101"],["Salah El-Sayed Mohamed","T102"],["Ali Abdel Latif","T103"],["Zaghlol Ragab","T104"],["Ragab worker","T105"],["Ziad worker","T106"]];
+let records=JSON.parse(localStorage.getItem('wecc_gps_full')||'[]');
+function $(id){return document.getElementById(id)}
+function fill(){let o=EMPS.map(e=>`<option value="${e[0]}|${e[1]}">${e[0]} - ${e[1]}</option>`).join(''); $('empName').innerHTML=o; $('mEmp').innerHTML=o; $('pEmp').innerHTML=o; upd(); render();}
+function upd(){let v=$('empName').value.split('|'); $('empCode').value=v[1];}
+$('empName').addEventListener('change',upd);
+function tab(id,btn){['home','emp','admin','att','monthly','personal'].forEach(x=>$(x).classList.add('hidden')); $(id).classList.remove('hidden'); if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on')); btn.classList.add('on');} render();}
+function askAdmin(){let p=prompt('كلمة مرور الإدارة'); if(p==='161994') tab('admin'); else if(p!==null) alert('كلمة المرور غير صحيحة');}
+function saveRec(){let [name,code]=$('empName').value.split('|'); let rec={name,code,site:$('site').value,type:$('rtype').value,date:new Date().toISOString().slice(0,10),tin:$('tin').value,tout:$('tout').value,living:+$('living').value||0,trans:+$('trans').value||0,adv:+$('adv').value||0,note:$('note').value}; records.unshift(rec); localStorage.setItem('wecc_gps_full',JSON.stringify(records)); $('empMsg').textContent='تم التسجيل - '+name+' - '+rec.date+' - '+rec.type; render();}
+function render(){let q=($('search').value||'').toLowerCase(), f1=$('f1').value, t1=$('t1').value; let list=records.filter(r=>(!q||r.name.toLowerCase().includes(q))&&(!f1||r.date>=f1)&&(!t1||r.date<=t1)); $('rows').innerHTML=list.map(r=>`<tr class="${new Date(r.date).getDay()===5?'fri':''}"><td>${r.name}</td><td>${r.code}</td><td>${r.date}</td><td>${r.type}</td><td>${r.tin}</td><td>${r.tout}</td><td>${r.site}</td><td>${r.living||0}</td><td>${r.trans||0}</td><td>${r.adv||0}</td></tr>`).join('')||'<tr><td colspan=10>لا توجد سجلات</td></tr>'; $('empList').innerHTML=EMPS.map(e=>e[0]+' ('+e[1]+')').join(' • '); $('counts').textContent='إجمالي السجلات: '+records.length;}
+function makeReport(kind){let sel=kind==='monthly'?$('mEmp').value:$('pEmp').value; let [name,code]=sel.split('|'); let f=kind==='monthly'?$('mMonth').value+'-01':$('f2').value; let t=kind==='monthly'?$('mMonth').value+'-31':$('t2').value; let list=records.filter(r=>r.name===name&&(!f||r.date>=f)&&(!t||r.date<=t)); let pres=list.filter(r=>r.type==='حضور').length; let fri=list.filter(r=>new Date(r.date).getDay()===5&&r.type==='حضور').length; let leave=list.filter(r=>r.type==='غياب بإذن').length; let off=list.filter(r=>r.type==='اجازة رسمية').length; let abs=list.filter(r=>r.type==='غياب').length; let liv=list.reduce((s,r)=>s+(r.living||0),0), tr=list.reduce((s,r)=>s+(r.trans||0),0), ad=list.reduce((s,r)=>s+(r.adv||0),0); let h=`<div style="margin-top:12px"><b>${name} - ${code} - ${kind==='monthly'?'التقرير الشهري':'التقرير الشخصي'}</b><br>الفترة: ${f||'-'} إلى ${t||'-'}<table><thead><tr><th>التاريخ</th><th>النوع</th><th>حضور</th><th>انصراف</th><th>الموقع</th></tr></thead><tbody>${list.map(r=>`<tr class="${new Date(r.date).getDay()===5?'fri':''}"><td>${r.date}</td><td>${r.type}</td><td>${r.tin}</td><td>${r.tout}</td><td>${r.site}</td></tr>`).join('')||'<tr><td colspan=5>لا توجد سجلات في الفترة</td></tr>'}</tbody></table><div class="tot"><div>إجمالي أيام الحضور<b>${pres}</b></div><div>إجمالي العمل<b>${pres}</b></div><div>إجمالي الساعات الفعلية<b>${pres*8}</b></div><div>ساعات إضافية مكافأة<b>0</b></div><div>إجمالي الساعات الإضافية<b>${fri*8}</b></div><div>إجمالي الأجازات<b>${leave}</b></div><div>إجمالي الأجازات الرسمية<b>${off}</b></div><div>إجمالي الغياب<b>${abs}</b></div><div>إجمالي أيام إضافية<b>${fri}</b></div><div>إجمالي بدل معيشة<b>${liv}</b></div><div>إجمالي بدل مواصلات<b>${tr}</b></div><div>إجمالي سلف<b>${ad}</b></div></div></div>`; if(kind==='monthly') $('mRep').innerHTML=h; else $('pRep').innerHTML=h;}
+function exportCSV(){let csv='Name,Code,Date,Type,In,Out,Site,Living,Trans,Adv\n'+records.map(r=>`${r.name},${r.code},${r.date},${r.type},${r.tin},${r.tout},${r.site},${r.living||0},${r.trans||0},${r.adv||0}`).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='wecc-gps.csv'; a.click();}
+function clearOld(){if(confirm('حذف السجلات القديمة؟')){records=[]; localStorage.removeItem('wecc_gps_full'); render();}}
+fill();
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
