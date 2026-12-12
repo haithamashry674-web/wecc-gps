@@ -130,7 +130,7 @@ function addEmp(){ let n=prompt('اسم الموظف الجديد'); if(!n) retu
 function addCost(){ let n=prompt('اسم البدل / التكلفة'); if(!n) return; alert('تم إضافة '+n+' - هتظهر في التقرير الشخصي'); }
 let records=JSON.parse(localStorage.getItem('wecc_gps_full')||'[]');
 const firebaseConfig = {
-  apiKey: "حط هنا الـ apiKey اللي في صفحة Firebase بتاعتك",
+  apiKey: "AIzaSyD1_-HgZgpjz7EL73AEVikqn4wvrqU2fO0G",
   authDomain: "haitham-ashry.firebaseapp.com",
   databaseURL: "https://haitham-ashry-default-rtdb.firebaseio.com",
   projectId: "haitham-ashry",
@@ -164,7 +164,7 @@ try{
 }catch(e){ cloudOn=false; }
 setTimeout(()=>{ let el=document.getElementById('cloudStatus'); let tx=document.getElementById('cloudText'); if(el&&tx&&!cloudOn){ el.className='cloud-pill off'; tx.textContent='غير متصل ❌ - الحفظ على نفس الجهاز - حط إعدادات السحابة عشان يبقى متصل'; } }, 500);
 function saveToCloud(){
-  if(!cloudOn || !dbRef) { saveToCloud(); return; }
+  if(!cloudOn || !dbRef) { return; }
   let obj={}; records.forEach((r,i)=>{ obj['r'+Date.now()+'_'+i]=r; });
   dbRef.set(obj);
 }
