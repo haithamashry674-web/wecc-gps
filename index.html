@@ -1,30 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WECC GPS - الشركة الوطنية للهندسة والمقاولات العامة</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial, Tahoma, sans-serif;background:#eaf6fb;font-size:18px;line-height:1.7}
-header{background:#1fb0c8;color:#fff;padding:14px;text-align:center}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#fff;color:#111;font-family:Arial, Tahoma, sans-serif;background:#eaf6fb;font-size:18px;line-height:1.7}
+header{padding:0;background:#1fb0c8;color:#fff;padding:14px;text-align:center}
 header h1{font-size:26px;font-weight:800}header p{font-size:16px;margin-top:4px}
 .nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#fff;padding:8px}
 .nav button{padding:12px 18px;font-size:17px;border:0;border-radius:20px;background:#eaf7fb;font-weight:bold;cursor:pointer}
@@ -44,7 +23,6 @@ table{width:100%;border-collapse:collapse;font-size:17px;margin-top:8px}th,td{bo
 .tot b{display:block;font-size:22px}
 .hidden{display:none}.note{font-size:15px;color:#666;text-align:center;margin-top:8px}
 .fri{background:#fff3cd!important}
-/* بوابة الموظف - بندين */
 .emp2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:650px){.emp2{grid-template-columns:1fr}}
 .box{border:2px solid #1fb0c8;border-radius:14px;padding:14px;background:#f8feff;text-align:center}
 .box.out{border-color:#d4a017;background:#fffdf0}
@@ -53,28 +31,21 @@ table{width:100%;border-collapse:collapse;font-size:17px;margin-top:8px}th,td{bo
 .box button{font-size:22px;padding:18px}
 .gpsbox{background:#eaf7fb;border-radius:10px;padding:12px;font-size:17px;line-height:1.8;margin-top:8px;text-align:center}
 @media print{.nav,.conn,.no-print{display:none!important}}
-</style></head><body>
-<header><h1>الشركة الوطنية للهندسة والمقاولات العامة | WECC - GPS</h1><p>نظام الحضور والانصراف - متصل بالسحابة ✅ - haithamashry674-web.github.io/wecc-gps</p></header>
-<div class="nav">
-<button class="on" onclick="tab('home',this)">الرئيسية</button>
-<button onclick="tab('emp',this)">بوابة الموظف</button>
-<button onclick="tab('admin',this)">لوحة الإدارة</button>
-<button onclick="tab('att',this)">سجل الحضور</button>
-<button onclick="tab('monthly',this)">التقرير الشهري</button>
-<button onclick="tab('personal',this)">التقرير الشخصي</button>
-<button onclick="window.print()">🖨️ طباعة</button>
-</div>
-<div class="conn">● متصل بالسحابة - نفس البيانات على الموبايل والكمبيوتر</div>
-
-<div class="wrap" id="home">
-<div class="grid">
-<div class="card" onclick="tab('emp')"><h3>📍 بوابة الموظف</h3><p>بندين بس: حضور - انصراف</p></div>
-<div class="card" onclick="askAdmin()"><h3>🛡️ لوحة الإدارة</h3><p>كل السجلات والتقارير جوه الإدارة - كلمة السر 161994</p></div>
-</div>
-<div class="card"><h3>قواعد العمل</h3><p>• الجمعة: أجازة رسمية - لو اشتغل تبقى يوم إضافي + ساعات إضافية<br>• الخميس من 1 ديسمبر: 08:00 - 12:30 يوم عادي - بعد 12:30 ساعات إضافية<br>• السبت من 1 ديسمبر: 09:00 - 16:00 يوم عادي - قبل 09:00 ساعات إضافية - وبعد 16:00 ساعات إضافية</p></div>
+.logo-circle{width:132px;height:132px;min-width:132px;border-radius:50%;background:#fff;border:4px solid #d4a017;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.20)}
+.logo-circle img{width:96%;height:96%;object-fit:contain}
+.header-flex{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;width:100%;min-height:132px;padding:10px 14px;box-sizing:border-box}.header-flex .comp{flex:1;text-align:left}.header-flex h1{font-size:26px;line-height:1.3;margin:0;font-weight:900}.header-flex p{font-size:14px;margin:6px 0 0;opacity:.95;word-break:break-all}
+@media print{header{padding:0;display:flex!important}}
+.cloud-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;font-weight:800;font-size:14px;margin:6px 0}
+.cloud-pill.on{background:#d9f7d9;color:#0a6b0a;border:1px solid #0a6b0a}
+.cloud-pill.off{background:#ffe0e0;color:#a00;border:1px solid #a00}
+.cloud-dot{width:12px;height:12px;border-radius:50%;background:currentColor}
+@media (prefers-color-scheme: dark){ body{background:#f5f7fa!important;color:#111!important} .card{background:#fff!important;color:#111!important} header{background:#7fb8c9!important} }
+body{background:#f5f7fa!important;color:#111!important}
+.btn.disabled{opacity:.45;pointer-events:none;filter:grayscale(1)}
+.countdown{font-size:16px;font-weight:900;color:#b00;text-align:center;margin:8px 0}
+</style>الحساب - بعد 12:30 ساعات إضافية<br>• السبت من 1 ديسمبر: 09:00 - 16:00 يوم عادي ✅ مفعل في الحساب - قبل 09:00 ساعات إضافية - وبعد 16:00 ساعات إضافية<br>• نوفمبر زي ما هو من غير قواعد الخميس والسبت الجديدة</p></div>
 <div class="card"><h3>الموظفون (7)</h3><div id="empList"></div><div class="note" id="counts"></div></div>
 </div>
-
 <div class="wrap hidden" id="emp">
 <div class="card"><h3>بوابة الموظف - اختار اسمك الأول</h3>
 <label>اسم الموظف</label><select id="empName"></select>
@@ -82,13 +53,11 @@ table{width:100%;border-collapse:collapse;font-size:17px;margin-top:8px}th,td{bo
 <label>الموقع</label><select id="site"><option>النفق</option><option>المقر الرئيسي</option><option>موقع آخر</option></select>
 <div class="grid"><div><label>بدل معيشة</label><input type="number" id="living" value="0"></div><div><label>بدل مواصلات</label><input type="number" id="trans" value="0"></div></div>
 <label>سلف</label><input type="number" id="adv" value="0">
-<label>ملاحظات</label><input id="note" placeholder="اختياري">
+<div class="grid"><div><label>وقت الحضور</label><input type="time" id="tin" value="08:00"></div><div><label>وقت الانصراف</label><input type="time" id="tout" value="16:00"></div></div><label>ملاحظات</label><input id="note" placeholder="اختياري">
 <div class="gpsbox" id="gpsInfo">📍 جاري تحديد مكانك بالـ GPS...<br>التاريخ والوقت بيتلقطوا لوحدهم</div>
 <div class="note" id="clock"></div>
 </div>
-
 <div class="emp2">
-<!-- بند الحضور - يمين -->
 <div class="box">
 <h2>✅ بند الحضور</h2>
 <p><b>لما توصل الشغل</b></p>
@@ -102,7 +71,6 @@ table{width:100%;border-collapse:collapse;font-size:17px;margin-top:8px}th,td{bo
 <button class="btn green" id="btnIn" onclick="doCheck('حضور')">✅ تسجيل حضور</button>
 <div class="note" id="msgIn"></div>
 </div>
-<!-- بند الانصراف - شمال -->
 <div class="box out">
 <h2>🚪 بند الانصراف</h2>
 <p><b>لما تخلص شغل وتمشي</b></p>
@@ -113,65 +81,162 @@ table{width:100%;border-collapse:collapse;font-size:17px;margin-top:8px}th,td{bo
 <li>استنى رسالة التأكيد، متدوسش تاني</li>
 <li>لو دوست مرة، الزرار هيقفل 10 ثواني عشان متسجلش مرتين</li>
 </ol>
-<button class="btn red" id="btnOut" onclick="doCheck('انصراف')">🚪 تسجيل انصراف</button>
+<button class="btn red" id="btnOut" onclick="doCheck('انصراف')"><div id="countdown" class="countdown"></div>>🚪 تسجيل انصراف</button>
 <div class="note" id="msgOut"></div>
 </div>
 </div>
 <div class="note" id="empMsg"></div>
 </div>
-
 <div class="wrap hidden" id="admin">
-<div class="card"><h3>لوحة الإدارة - 10 بنود</h3>
+<div class="card"><div id="adminLockedNote" style="background:#ffe0e0;padding:14px;border-radius:10px;font-weight:800;text-align:center">🔒 لوحة الإدارة مقفولة - دوس على لوحة الإدارة وادخل كلمة السر عشان تفتح العشر بنود</div><h3>لوحة الإدارة - 10 بنود</h3>
 <div class="grid">
-<button class="btn gold no-print" onclick="tab('att')">1 - مراجعة الطلبات / سجل الحضور</button>
-<button class="btn no-print" onclick="alert('المواقع: النفق - المقر الرئيسي - موقع آخر')">2 - المواقع</button>
-<button class="btn no-print" onclick="alert('الموظفون 7: T100 - T106')">3 - الموظفون</button>
-<button class="btn no-print" onclick="tab('personal')">4 - التكاليف / البدلات والسلف</button>
+<button class="btn gold no-print" onclick="tab('att')">1 - مراجعة الطلبات</h3><div style="display:flex;gap:8px;align-items:center;margin:10px 0"><label style="font-weight:800">بحسب الاسم:</label><select id="filterEmpReq" onchange="render()" style="flex:1;padding:10px;font-size:16px;border-radius:8px;border:1px solid #ccc"><option value="">الكل - كل الموظفين</option></select></div><h3 style="display:none"> / سجل الحضور</button>
+<button class="btn no-print" onclick="showSitesPage()">2 - المواقع - إضافة وتعديل وحذف</button>
+<button class="btn no-print" onclick="showEmpsPage()">3 - الموظفون - إضافة وتعديل وحذف</button>
+<button class="btn no-print" onclick="tab('personal')">4 - التكاليف / البدلات والسلف </button>
 <button class="btn no-print" onclick="tab('att')">5 - سجل الحضور</button>
-<button class="btn no-print" onclick="tab('monthly')">6 - التقرير الشهري</button>
-<button class="btn no-print" onclick="tab('personal')">7 - التقرير الشخصي</button>
-<button class="btn no-print" onclick="tab('personal')">8 - ساعات إضافية مكافأة</button>
-<button class="btn gold no-print" onclick="exportCSV()">9 - تصدير Excel / CSV</button>
+<button class="btn no-print" onclick="tab('monthly')">6 - التقرير الشهري </button>
+<button class="btn no-print" onclick="tab('personal')">7 - التقرير الشخصي </button>
+<button class="btn no-print" onclick="tab('personal')">8 - ساعات إضافية مكافأة </button>
+<button class="btn gold no-print" onclick="exportCSV()">9 - تصدير Excel / CSV</button><button class="btn green no-print" onclick="document.getElementById('importFile').click()">⬆ استيراد Excel / CSV من الكمبيوتر</button><input type="file" id="importFile" accept=".csv,.xlsx,.xls" style="display:none" onchange="importCSV(this)">
 <button class="btn no-print" onclick="clearOld()">10 - حذف السجلات القديمة</button>
 </div></div>
 </div>
-
 <div class="wrap hidden" id="att">
-<div class="card"><h3>سجل الحضور</h3>
+<div class="card"><h3>سجل الحضور والانصراف</h3><div style="display:flex;gap:8px;align-items:center;margin:10px 0"><label style="font-weight:800">بحسب الاسم:</label><select id="filterEmp" onchange="render()" style="flex:1;padding:10px;font-size:16px;border-radius:8px;border:1px solid #ccc"><option value="">الكل - كل الموظفين</option></select><button class="btn" onclick="render()">🔍 عرض</button></div>
 <label>بحث بالاسم</label><input id="search" oninput="render()" placeholder="اكتب اسم الموظف">
 <div class="grid"><div><label>من</label><input type="date" id="f1" onchange="render()"></div><div><label>إلى</label><input type="date" id="t1" onchange="render()"></div></div>
-<table><thead><tr><th>الموظف</th><th>الكود</th><th>التاريخ</th><th>النوع</th><th>الوقت</th><th>الموقع</th><th>GPS</th><th>معيشة</th><th>مواصلات</th><th>سلف</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th>الموظف</th><th>الكود</th><th>التاريخ</th><th>النوع</th><th>الوقت</th><th>الموقع</th><th>GPS</th><th>عادي</th><th>إضافي</th><th>معيشة</th><th>تعديل / حذف</th><th>مواصلات</th><th>سلف</th></tr></thead><tbody id="rows"></tbody></table>
 </div></div>
-
 <div class="wrap hidden" id="monthly">
-<div class="card"><h3>التقرير الشهري</h3><label>اختر الموظف</label><select id="mEmp"></select><label>الشهر</label><input type="month" id="mMonth" value="2026-12"><button class="btn gold no-print" onclick="makeReport('monthly')">عرض التقرير</button><div id="mRep"></div></div>
+<div class="card"><button class="btn no-print" onclick="askAdmin()">⬅ رجوع للوحة الإدارة</button><div style="display:flex;align-items:center;gap:10px"><div class="logo-circle" style="width:56px;height:56px;min-width:56px"><img src="LOGO" alt="WECC"></div><h3 style="margin-top:10px">التقرير الشهري  - داخل لوحة الإدارة فقط</h3></div><label>اختر الموظف</label><select id="mEmp"></select><label>الشهر</label><input type="month" id="mMonth" value="2026-12"><button class="btn gold no-print" onclick="makeReport('monthly')">عرض التقرير</button><div id="mRep"></div></div>
 </div>
-
 <div class="wrap hidden" id="personal">
-<div class="card"><h3>التقرير الشخصي - A4</h3><label>اختر الموظف</label><select id="pEmp"></select><div class="grid"><div><label>من</label><input type="date" id="f2"></div><div><label>إلى</label><input type="date" id="t2"></div></div><button class="btn gold no-print" onclick="makeReport('personal')">عرض التقرير</button><div id="pRep"></div></div>
+<div class="card"><button class="btn no-print" onclick="askAdmin()">⬅ رجوع للوحة الإدارة</button><div style="display:flex;align-items:center;gap:10px"><div class="logo-circle" style="width:56px;height:56px;min-width:56px"><img src="LOGO" alt="WECC"></div><h3 style="margin-top:10px">التقرير الشخصي - A4  - داخل لوحة الإدارة فقط</h3></div><label>اختر الموظف</label><select id="pEmp"></select><div class="grid"><div><label>من</label><input type="date" id="f2"></div><div><label>إلى</label><input type="date" id="t2"></div></div><button class="btn gold no-print" onclick="makeReport('personal')">عرض التقرير</button><div id="pRep"></div></div>
 </div>
-
 <script>
 const EMPS=[["Haitham Ashry","T100"],["Mohamed Sayed Rashed","T101"],["Salah El-Sayed Mohamed","T102"],["Ali Abdel Latif","T103"],["Zaghlol Ragab","T104"],["Ragab worker","T105"],["Ziad worker","T106"]];
+let sites = JSON.parse(localStorage.getItem('wecc_sites')||'["النفق","المقر الرئيسي","موقع آخر"]');
+let employees = JSON.parse(localStorage.getItem('wecc_emps')||'[{"name":"Haitham Ashry","code":"T100"},{"name":"Mohamed Sayed Rashed","code":"T101"},{"name":"Salah El-Sayed Mohamed","code":"T102"},{"name":"Ali Abdel Latif","code":"T103"},{"name":"Zaghlol Ragab","code":"T104"},{"name":"Ragab worker","code":"T105"},{"name":"Ziad worker","code":"T106"}]');
+function saveSitesEmps(){ localStorage.setItem('wecc_sites', JSON.stringify(sites)); localStorage.setItem('wecc_emps', JSON.stringify(employees)); saveToCloud(); }
+function renderSitesEmps(){
+  let sDiv=document.getElementById('sitesList'); if(sDiv) sDiv.innerHTML = sites.map((s,i)=>`<div style="display:flex;gap:6px;margin:4px 0"><input value="${s}" onchange="sites[${i}]=this.value;saveSitesEmps();render()" style="flex:1;padding:8px"><button onclick="sites.splice(${i},1);saveSitesEmps();render()">🗑️ حذف</button></div>`).join('') || '<p>مفيش مواقع</p>';
+  let eDiv=document.getElementById('empsList'); if(eDiv) eDiv.innerHTML = employees.map((e,i)=>`<div style="display:flex;gap:6px;margin:4px 0"><input value="${e.name||e}" onchange="employees[${i}].name=this.value;saveSitesEmps();render()" style="flex:1;padding:8px"><input value="${e.code||''}" placeholder="الكود" onchange="employees[${i}].code=this.value;saveSitesEmps();render()" style="width:90px;padding:8px"><button onclick="employees.splice(${i},1);saveSitesEmps();render()">🗑️ حذف</button></div>`).join('') || '<p>مفيش موظفين - ضيف موظف جديد تحت</p>';
+  let siteSel=document.getElementById('site'); if(siteSel){ let cur=siteSel.value; siteSel.innerHTML = sites.map(s=>`<option>${s}</option>`).join(''); if(sites.includes(cur)) siteSel.value=cur; }
+  let empNameSel=document.getElementById('empName'); if(empNameSel){ empNameSel.innerHTML = employees.map(e=>`<option value="${e.name}">${e.name} - ${e.code||''}</option>`).join(''); } let empSel=document.getElementById('filterEmp');
+}
+function addSite(){ let v=prompt('اسم الموقع الجديد'); if(!v) return; sites.push(v); saveSitesEmps(); render(); alert('تم إضافة الموقع'); }
+function addEmp(){ let n=prompt('اسم الموظف الجديد'); if(!n) return; let c=prompt('كود الموظف'); employees.push({name:n, code:c||''}); saveSitesEmps(); render(); alert('تم إضافة الموظف'); }
+function addCost(){ let n=prompt('اسم البدل / التكلفة'); if(!n) return; alert('تم إضافة '+n+' - هتظهر في التقرير الشخصي'); }
 let records=JSON.parse(localStorage.getItem('wecc_gps_full')||'[]');
+const firebaseConfig = {
+  apiKey: "حط هنا الـ apiKey اللي في صفحة Firebase بتاعتك",
+  authDomain: "haitham-ashry.firebaseapp.com",
+  databaseURL: "https://haitham-ashry-default-rtdb.firebaseio.com",
+  projectId: "haitham-ashry",
+  storageBucket: "haitham-ashry.firebasestorage.app",
+  messagingSenderId: "408337547116",
+  appId: "1:408337547116:web:3d3a97f4b67d0672103d49"
+};
+let cloudOn = false;
+let dbRef = null;
+try{
+  if(firebaseConfig.apiKey !== "حط هنا الـ apiKey اللي في صفحة Firebase بتاعتك"){
+    firebase.initializeApp(firebaseConfig);
+    dbRef = firebase.database().ref('wecc_gps/records');
+    firebase.database().ref('.info/connected').on('value', s=>{
+      let el=document.getElementById('cloudStatus'); let tx=document.getElementById('cloudText');
+      if(!el||!tx) return;
+      if(s.val()===true){ el.className='cloud-pill on'; tx.textContent='متصل بالسحابة ✅ - أي جهاز هيسمع مع التاني'; }
+      else { el.className='cloud-pill off'; tx.textContent='غير متصل ❌ - الحفظ على نفس الجهاز'; }
+    });
+    cloudOn = true;
+    dbRef.on('value', snap=>{
+      let val = snap.val();
+      if(val){
+        records = Object.values(val);
+        saveToCloud();
+        render();
+        let el=document.getElementById('cloudStatus'); let tx=document.getElementById('cloudText'); if(el&&tx){ el.className='cloud-pill on'; tx.textContent='متصل بالسحابة ✅ - أي جهاز هيسمع مع التاني'; }
+      }
+    });
+  }
+}catch(e){ cloudOn=false; }
+setTimeout(()=>{ let el=document.getElementById('cloudStatus'); let tx=document.getElementById('cloudText'); if(el&&tx&&!cloudOn){ el.className='cloud-pill off'; tx.textContent='غير متصل ❌ - الحفظ على نفس الجهاز - حط إعدادات السحابة عشان يبقى متصل'; } }, 500);
+function saveToCloud(){
+  if(!cloudOn || !dbRef) { saveToCloud(); return; }
+  let obj={}; records.forEach((r,i)=>{ obj['r'+Date.now()+'_'+i]=r; });
+  dbRef.set(obj);
+}
+let isAdmin=false; sessionStorage.removeItem('wecc_admin'); let pendingTab=null;
 let lat='',lng='',acc='';
 function $(id){return document.getElementById(id)}
 function fill(){let o=EMPS.map(e=>`<option value="${e[0]}|${e[1]}">${e[0]} - ${e[1]}</option>`).join(''); $('empName').innerHTML=o; $('mEmp').innerHTML=o; $('pEmp').innerHTML=o; upd(); render(); getGPS();}
 function upd(){let v=$('empName').value.split('|'); $('empCode').value=v[1];}
 $('empName').addEventListener('change',upd);
-function tab(id,btn){['home','emp','admin','att','monthly','personal'].forEach(x=>$(x).classList.add('hidden')); $(id).classList.remove('hidden'); if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on')); btn.classList.add('on');} if(id==='emp') getGPS(); render();}
-function askAdmin(){let p=prompt('كلمة مرور الإدارة'); if(p==='161994') tab('admin'); else if(p!==null) alert('كلمة المرور غير صحيحة');}
+function logoutAdmin(){ isAdmin=false; pendingTab=null; tab('emp'); startLock(); alert('تم تسجيل الخروج من الإدارة - رجعت لبوابة الموظف'); }
+function tab(id,btn){ document.querySelectorAll('.card').forEach(c=>{ if(c.id!=='sitesPage'&&c.id!=='empsPage') c.style.display=''; }); let sp=document.getElementById('sitesPage'); if(sp) sp.style.display='none'; let ep=document.getElementById('empsPage'); if(ep) ep.style.display='none';
+  if(id==='admin' && !isAdmin){ pendingTab='admin'; askAdmin(); return; }
+  if((id==='monthly'||id==='personal'||id==='att') && !isAdmin){ pendingTab=id; askAdmin(); return; } if((id==='monthly'||id==='personal'||id==='att') && !isAdmin){ pendingTab=id; askAdmin(); return; } ['home','emp','admin','att','monthly','personal'].forEach(x=>$(x).classList.add('hidden')); $(id).classList.remove('hidden'); if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on')); btn.classList.add('on');} if(id==='emp') getGPS(); render();}
+function askAdmin(){let p=prompt('ادخل كلمة السر - لوحة الإدارة'); if(p==='161994'){isAdmin=true; setTimeout(updateAdminView,50); if(pendingTab){ let t=pendingTab; pendingTab=null; tab(t); } else tab('admin');} else if(p!==null) alert('كلمة المرور غير صحيحة');}
+function openReport(id){ tab(id); return; } function _old_openReport(id){ if(!isAdmin){ askAdmin(); return; } tab(id); }
 function getGPS(){if(!navigator.geolocation){$('gpsInfo').innerHTML='المتصفح مش بيدعم GPS';return;} navigator.geolocation.getCurrentPosition(pos=>{lat=pos.coords.latitude.toFixed(6); lng=pos.coords.longitude.toFixed(6); acc=Math.round(pos.coords.accuracy); $('gpsInfo').innerHTML=`📍 تم تحديد مكانك<br>خط العرض: ${lat} - خط الطول: ${lng}<br>دقة المكان: ${acc} متر - <a href="https://maps.google.com/?q=${lat},${lng}" target="_blank">عرض على الخريطة</a>`;},err=>{$('gpsInfo').innerHTML='⚠️ شغّل الـ GPS واسمح للمتصفح ياخد المكان - '+err.message;},{enableHighAccuracy:true,timeout:10000});}
 setInterval(()=>{let n=new Date(); $('clock').textContent='النهاردة: '+n.toLocaleDateString('ar-EG')+' - الساعة: '+n.toLocaleTimeString('ar-EG');},1000);
 let cooling=false;
+function toMin(t){ if(!t) return 0; let a=t.split(':'); return (+a[0])*60 + (+a[1]||0); }
+function calcDay(dateStr, tin, tout){
+  let d = new Date(dateStr+'T12:00:00');
+  let day = d.getDay();
+  let inM = toMin(tin), outM = toMin(tout);
+  if(outM <= inM) return {normal:0, ot:0};
+  let total = (outM - inM)/60;
+  let normal = 0, ot = 0;
+  if(day===5){ normal=0; ot=total; return {normal, ot}; }
+  if(dateStr >= '2026-12-01' && day===4){
+    let nEnd = Math.min(outM, 12*60+30);
+    let nStart = Math.max(inM, 8*60);
+    normal = Math.max(0, (nEnd - nStart)/60);
+    ot = total - normal;
+    return {normal, ot};
+  }
+  if(dateStr >= '2026-12-01' && day===6){
+    let nEnd = Math.min(outM, 16*60);
+    let nStart = Math.max(inM, 9*60);
+    normal = Math.max(0, (nEnd - nStart)/60);
+    ot = total - normal;
+    return {normal, ot};
+  }
+  let nEnd = Math.min(outM, 16*60);
+  let nStart = Math.max(inM, 8*60);
+  normal = Math.max(0, (nEnd - nStart)/60);
+  ot = total - normal;
+  return {normal, ot};
+}
+let lockUntil = 0;
+let lockTimer = null;
+function startLock(){
+  lockUntil = Date.now() + 10000;
+  let b1=document.getElementById('btnIn'), b2=document.getElementById('btnOut'), cd=document.getElementById('countdown');
+  if(b1) b1.classList.add('disabled'); if(b2) b2.classList.add('disabled');
+  if(lockTimer) clearInterval(lockTimer);
+  lockTimer = setInterval(()=>{
+    let left = Math.ceil((lockUntil - Date.now())/1000);
+    if(cd) cd.textContent = left > 0 ? 'تم التسجيل ✅ - استنى ' + left + ' ثواني قبل التسجيلة اللي بعدها...' : '';
+    if(left <= 0){
+      clearInterval(lockTimer);
+      if(b1) b1.classList.remove('disabled'); if(b2) b2.classList.remove('disabled');
+      if(cd) cd.textContent = 'تمام - تقدر تسجل دلوقتي ✅';
+    }
+  }, 200);
+}
 function doCheck(type){
- if(cooling){alert('استنى 10 ثواني، التسجيل اتسجل خلاص');return;}
- let [name,code]=$('empName').value.split('|');
- let now=new Date();
- let rec={name,code,site:$('site').value,type,date:now.toISOString().slice(0,10),time:now.toLocaleTimeString('ar-EG'),gps:lat&&lng?lat+','+lng:'من غير GPS',living:+$('living').value||0,trans:+$('trans').value||0,adv:+$('adv').value||0,note:$('note').value};
- records.unshift(rec); localStorage.setItem('wecc_gps_full',JSON.stringify(records));
- let msg=`تم تسجيل ${type} ✅ - ${name} - ${rec.date} - ${rec.time} - GPS: ${rec.gps}`;
- $('empMsg').textContent=msg;
+  if(cooling){alert('استنى 10 ثواني، التسجيل اتسجل خلاص');return;}
+  let [name,code]=$('empName').value.split('|');
+  let now=new Date();
+  let tin=$('tin')?$('tin').value:'08:00'; let tout=$('tout')?$('tout').value:'16:00'; let calcR=calcDay(now.toISOString().slice(0,10), tin, tout); let rec={name,code,site:$('site').value,type,date:now.toISOString().slice(0,10),time:now.toLocaleTimeString('ar-EG'),tin,tout,normal:calcR.normal,ot:calcR.ot,gps:lat&&lng?lat+','+lng:'من غير GPS',living:+$('living').value||0,trans:+$('trans').value||0,adv:+$('adv').value||0,note:$('note').value};
+  records.unshift(rec); saveToCloud();
+  let msg=`تم تسجيل ${type} ✅ - ${name} - ${rec.date} - ${rec.time} - GPS: ${rec.gps}`;
+  $('empMsg').textContent=msg;
  if(type==='حضور') $('msgIn').textContent=msg; else $('msgOut').textContent=msg;
  // فترة سماح 10 ثواني
  cooling=true; let btn=type==='حضور'?$('btnIn'):$('btnOut'); let other=type==='حضور'?$('btnOut'):$('btnIn');
@@ -179,9 +244,30 @@ function doCheck(type){
  let iv=setInterval(()=>{s--; btn.textContent=`استنى ${s} ثانية...`; if(s<=0){clearInterval(iv); btn.disabled=false; other.disabled=false; btn.textContent=orig; cooling=false;}},1000);
  render();
 }
-function render(){let q=($('search').value||'').toLowerCase(), f1=$('f1').value, t1=$('t1').value; let list=records.filter(r=>(!q||r.name.toLowerCase().includes(q))&&(!f1||r.date>=f1)&&(!t1||r.date<=t1)); $('rows').innerHTML=list.map(r=>`<tr class="${new Date(r.date).getDay()===5?'fri':''}"><td>${r.name}</td><td>${r.code}</td><td>${r.date}</td><td>${r.type}</td><td>${r.time}</td><td>${r.site}</td><td>${r.gps||''}</td><td>${r.living||0}</td><td>${r.trans||0}</td><td>${r.adv||0}</td></tr>`).join('')||'<tr><td colspan=10>لا توجد سجلات</td></tr>'; $('empList').innerHTML=EMPS.map(e=>e[0]+' ('+e[1]+')').join(' • '); $('counts').textContent='إجمالي السجلات: '+records.length;}
-function makeReport(kind){let sel=kind==='monthly'?$('mEmp').value:$('pEmp').value; let [name,code]=sel.split('|'); let f=kind==='monthly'?$('mMonth').value+'-01':$('f2').value; let t=kind==='monthly'?$('mMonth').value+'-31':$('t2').value; let list=records.filter(r=>r.name===name&&(!f||r.date>=f)&&(!t||r.date<=t)); let pres=list.filter(r=>r.type==='حضور').length; let fri=list.filter(r=>new Date(r.date).getDay()===5&&r.type==='حضور').length; let liv=list.reduce((s,r)=>s+(r.living||0),0), tr=list.reduce((s,r)=>s+(r.trans||0),0), ad=list.reduce((s,r)=>s+(r.adv||0),0); let h=`<div style="margin-top:12px"><b>${name} - ${code}</b><br>الفترة: ${f||'-'} إلى ${t||'-'}<table><thead><tr><th>التاريخ</th><th>النوع</th><th>الوقت</th><th>الموقع</th><th>GPS</th></tr></thead><tbody>${list.map(r=>`<tr><td>${r.date}</td><td>${r.type}</td><td>${r.time}</td><td>${r.site}</td><td>${r.gps||''}</td></tr>`).join('')||'<tr><td colspan=5>لا توجد سجلات</td></tr>'}</tbody></table><div class="tot"><div>إجمالي أيام الحضور<b>${pres}</b></div><div>إجمالي العمل<b>${pres}</b></div><div>إجمالي الساعات الفعلية<b>${pres*8}</b></div><div>ساعات إضافية مكافأة<b>0</b></div><div>إجمالي الساعات الإضافية<b>${fri*8}</b></div><div>إجمالي الأجازات<b>0</b></div><div>إجمالي الأجازات الرسمية<b>0</b></div><div>إجمالي الغياب<b>0</b></div><div>إجمالي أيام إضافية<b>${fri}</b></div><div>إجمالي بدل معيشة<b>${liv}</b></div><div>إجمالي بدل مواصلات<b>${tr}</b></div><div>إجمالي سلف<b>${ad}</b></div></div></div>`; if(kind==='monthly') $('mRep').innerHTML=h; else $('pRep').innerHTML=h;}
+function editRec(btn){ let i=+btn.closest('tr').dataset.i; let r=records[i]; let v=prompt('عدل - الاسم,الموقع,النوع (بفاصلة)', r.name+','+r.site+','+r.type); if(!v) return; let a=v.split(','); r.name=a[0]||r.name; r.site=a[1]||r.site; r.type=a[2]||r.type; saveToCloud(); render(); startLock(); alert('تم التعديل'); }
+function delRec(btn){ if(!confirm('تحذف السجل ده؟')) return; let i=+btn.closest('tr').dataset.i; records.splice(i,1); saveToCloud(); render(); }
+function updateAdminView(){ let locked = !isAdmin; document.querySelectorAll('#admin .btn').forEach(b=>{ if(b.textContent.includes('خروج')) return; b.style.display = locked ? 'none' : ''; }); let note=document.getElementById('adminLockedNote'); if(note) note.style.display = locked ? 'block' : 'none'; }
+function showSitesPage(){ if(!isAdmin){ pendingTab='admin'; askAdmin(); return; } document.querySelectorAll('.wrap').forEach(w=>w.classList.add('hidden')); document.getElementById('sitesPage').style.display='block'; renderSitesEmps(); }
+function showEmpsPage(){ if(!isAdmin){ pendingTab='admin'; askAdmin(); return; } document.querySelectorAll('.wrap').forEach(w=>w.classList.add('hidden')); document.getElementById('empsPage').style.display='block'; renderSitesEmps(); }
+function render(){ renderSitesEmps(); updateAdminView();
+  let sel2=document.getElementById('filterEmpReq');
+  if(sel2){ let names2=[...new Set(records.map(r=>r.name).filter(Boolean))]; let cur2=sel2.value; sel2.innerHTML='<option value="">الكل - كل الموظفين</option>' + names2.map(n=>`<option value="${n}">${n}</option>`).join(''); if(names2.includes(cur2)) sel2.value=cur2; }
+  let sel=document.getElementById('filterEmp');
+  if(sel){ let names=[...new Set(records.map(r=>r.name).filter(Boolean))]; let cur=sel.value; sel.innerHTML='<option value="">الكل - كل الموظفين</option>' + names.map(n=>`<option value="${n}">${n}</option>`).join(''); if(names.includes(cur)) sel.value=cur; }
+let q=($('search').value||'').toLowerCase(), f1=$('f1').value, t1=$('t1').value; let _allRecords=records; let _effName=fNameReq||fName; let list=_allRecords.filter(r=>!_effName||r.name===_effName).filter(r=>(!q||r.name.toLowerCase().includes(q))&&(!f1||r.date>=f1)&&(!t1||r.date<=t1)); $('rows').innerHTML=list.map(r=>`<tr class="${new Date(r.date).getDay()===5?'fri':''}"><td>${r.name}</td><td>${r.code}</td><td>${r.date}</td><td>${r.type}</td><td>${r.time}</td><td>${r.site}</td><td>${r.gps||''}</td><td>${(+r.normal||0).toFixed(1)}</td><td>${(+r.ot||0).toFixed(1)}</td><td>${r.living||0}</td><td>${r.trans||0}</td><td>${r.adv||0}</td><td><button onclick="editRec(this)">✏️ تعديل</button> <button onclick="delRec(this)">🗑️ حذف</button></td></tr>`).join('')||'<tr><td colspan=12>لا توجد سجلات</td></tr>'; $('empList').innerHTML=EMPS.map(e=>e[0]+' ('+e[1]+')').join(' • '); $('counts').textContent='إجمالي السجلات: '+records.length;}
+function makeReport(kind){let sel=kind==='monthly'?$('mEmp').value:$('pEmp').value; let [name,code]=sel.split('|'); let f=kind==='monthly'?$('mMonth').value+'-01':$('f2').value; let t=kind==='monthly'?$('mMonth').value+'-31':$('t2').value; let _allRecords=records; let _effName=fNameReq||fName; let list=_allRecords.filter(r=>!_effName||r.name===_effName).filter(r=>r.name===name&&(!f||r.date>=f)&&(!t||r.date<=t)); let pres=list.filter(r=>r.type==='حضور').length; let sumNormal=list.reduce((s,r)=>s+(+r.normal||0),0); let sumOT=list.reduce((s,r)=>s+(+r.ot||0),0); let fri=list.filter(r=>new Date(r.date).getDay()===5&&r.type==='حضور').length; let liv=list.reduce((s,r)=>s+(r.living||0),0), tr=list.reduce((s,r)=>s+(r.trans||0),0), ad=list.reduce((s,r)=>s+(r.adv||0),0); let h=`<div style="margin-top:12px"><b>${name} - ${code}</b><br>الفترة: ${f||'-'} إلى ${t||'-'}<table><thead><tr><th>التاريخ</th><th>النوع</th><th>الوقت</th><th>الموقع</th><th>GPS</th></tr></thead><tbody>${list.map(r=>`<tr><td>${r.date}</td><td>${r.type}</td><td>${r.time}</td><td>${r.site}</td><td>${r.gps||''}</td></tr>`).join('')||'<tr><td colspan=5>لا توجد سجلات</td></tr>'}</tbody></table><div class="tot"><div>إجمالي أيام الحضور<b>${pres}</b></div><div>إجمالي العمل<b>${pres}</b></div><div>إجمالي الساعات الفعلية<b>${sumNormal.toFixed(1)}</b></div><div>ساعات إضافية مكافأة<b>${sumOT.toFixed(1)}</b></div><div>إجمالي الساعات الإضافية<b>${sumOT.toFixed(1)}</b></div><div>إجمالي الأجازات<b>0</b></div><div>إجمالي الأجازات الرسمية<b>0</b></div><div>إجمالي الغياب<b>0</b></div><div>إجمالي أيام إضافية<b>${fri}</b></div><div>إجمالي بدل معيشة<b>${liv}</b></div><div>إجمالي بدل مواصلات<b>${tr}</b></div><div>إجمالي سلف<b>${ad}</b></div></div></div>`; if(kind==='monthly') $('mRep').innerHTML=h; else $('pRep').innerHTML=h;}
+function importCSV(inp){ let f=inp.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{ let lines=e.target.result.split(/\r?\n/).slice(1); let n=0; lines.forEach(line=>{ if(!line.trim()) return; let c=line.split(','); let rec={name:c[0]||'',code:c[1]||'',date:c[2]||'',time:c[3]||'',type:c[4]||'حضور',site:c[5]||'النفق',gps:c[6]||'',living:+c[7]||0,trans:+c[8]||0,adv:+c[9]||0}; let exists=records.some(x=>x.name===rec.name&&x.date===rec.date&&x.type===rec.type&&x.time===rec.time); if(!exists){records.unshift(rec); n++;} }); saveToCloud(); alert('تم استيراد '+n+' سجل جديد - من غير ما نمسح القديم'); render(); }; r.readAsText(f); }
+function importCSV(inp){ let f=inp.files[0]; if(!f) return;
+  function handleRows(rows){ let n=0; rows.forEach(r=>{ let rec={name:r[0]||r['الاسم']||r['Name']||'', code:r[1]||r['الكود']||r['Code']||'', date:r[2]||r['التاريخ']||r['Date']||'', time:r[3]||r['الوقت']||r['Time']||'', type:r[4]||r['النوع']||r['Type']||'حضور', site:r[5]||r['الموقع']||r['Site']||'النفق', gps:r[6]||r['GPS']||'', living:+r[7]||0, trans:+r[8]||0, adv:+r[9]||0}; if(!rec.name||!rec.date) return; let exists=records.some(x=>x.name===rec.name&&x.date===rec.date&&x.type===rec.type&&x.time===rec.time); if(!exists){records.unshift(rec); n++;} }); saveToCloud(); render(); alert('تم استيراد '+n+' سجل جديد - من غير ما نمسح القديم'); }
+  if(f.name.toLowerCase().endsWith('.xlsx')||f.name.toLowerCase().endsWith('.xls')){
+    let r=new FileReader(); r.onload=e=>{ let wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'}); let ws=wb.Sheets[wb.SheetNames[0]]; let rows=XLSX.utils.sheet_to_json(ws,{header:1}); handleRows(rows.slice(1)); }; r.readAsArrayBuffer(f); return;
+  }
+  let r=new FileReader(); r.onload=e=>{ let lines=e.target.result.split(/\r?\n/).slice(1); handleRows(lines.map(l=>l.split(','))); }; r.readAsText(f);
+}
 function exportCSV(){let csv='Name,Code,Date,Time,Type,Site,GPS,Living,Trans,Adv\n'+records.map(r=>`${r.name},${r.code},${r.date},${r.time},${r.type},${r.site},${r.gps||''},${r.living||0},${r.trans||0},${r.adv||0}`).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='wecc-gps.csv'; a.click();}
 function clearOld(){if(confirm('حذف السجلات القديمة؟')){records=[]; localStorage.removeItem('wecc_gps_full'); render();}}
 fill();
-</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+</script>
+<div id="sitesPage" class="card" style="display:none"><button class="btn" onclick="tab('admin')">⬅ رجوع للوحة الإدارة</button><h3>المواقع - إضافة وتعديل وحذف</h3><div id="sitesList"></div><button class="btn gold" onclick="addSite()">➕ إضافة موقع جديد</button><p style="font-size:12px">تقدر تعدل اسم أي موقع من الخانة نفسها، أو تحذفه، أو تضيف موقع جديد.</p></div>
+<div id="empsPage" class="card" style="display:none"><button class="btn" onclick="tab('admin')">⬅ رجوع للوحة الإدارة</button><h3>الموظفين - إضافة وتعديل وحذف</h3><div id="empsList"></div><button class="btn gold" onclick="addEmp()">➕ إضافة موظف جديد</button><p style="font-size:12px">تقدر تعدل اسم وكود أي موظف، أو تحذفه، أو تضيف موظف جديد.</p></div>
+</body></html>
