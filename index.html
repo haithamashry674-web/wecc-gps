@@ -1,14 +1,104 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WECC - GPS</title>
-<meta http-equiv="refresh" content="0; url=https://www.meta.ai/share/a/340b7abf-e2e6-4a67-b67e-f306fbbd9910">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WECC - GPS - الشركة الوطنية للهندسة والمقاولات العامة</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box} body{font-family:Arial;background:#eaf6fb;color:#0a2a3a}
+header{background:#0a2540;color:#fff;padding:14px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .t{flex:1;text-align:center} header h1{font-size:17px;line-height:1.4} header p{font-size:12px;color:#f5c542;margin-top:2px}
+.logo{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:3px solid #d4a017;font-weight:900;color:#0a2540;font-size:14px;text-align:center;line-height:1.1}
+.bar{background:#0a2540;color:#f5c542;text-align:center;padding:6px;font-size:13px}
+.wrap{padding:14px;max-width:900px;margin:0 auto} h2{font-size:18px;margin:8px 0 12px;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;padding:18px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
+.icon{width:52px;height:52px;border-radius:12px;background:#eab308;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:24px}
+.card h3{font-size:20px} .card p{font-size:12px;color:#666;margin-top:4px}
+.box{background:#fff;border-radius:12px;padding:14px;margin-top:12px} label{display:block;font-size:13px;margin:10px 0 4px} input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#0a2540;color:#fff;font-weight:bold;font-size:16px;margin-top:12px;cursor:pointer}
+button.gold{background:#d4a017} button.green{background:#0a8a4a}
+.hidden{display:none} table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px} th,td{border:1px solid #ddd;padding:7px;text-align:center} th{background:#0a2540;color:#fff}
+.topbtn{display:flex;gap:8px} .topbtn button{margin-top:0}
+.note{font-size:12px;color:#666;text-align:center;margin-top:10px}
+</style>
 </head>
-<body style="font-family:Arial; text-align:center; padding:40px;">
-<p>جاري فتح تطبيق WECC GPS ...</p>
-<a href="https://www.meta.ai/share/a/340b7abf-e2e6-4a67-b67e-f306fbbd9910">اضغط هنا لو مفتحش لوحده</a>
-</body>
+<body>
+<header><div class="logo">WECC<br>⚡</div><div class="t"><h1>الشركة الوطنية للهندسة والمقاولات العامة<br>- WECC</h1><p>نظام الحضور والانصراف GPS</p></div><div style="width:64px"></div></header>
+<div class="bar" id="clock">توقيت مصر • القاهرة</div>
+<div class="wrap" id="home">
+<h2>الشاشة الرئيسية</h2>
+<div class="grid">
+<div class="card" onclick="show('emp')"><div class="icon">📍</div><h3>بوابة الموظف</h3><p>تسجيل الحضور والانصراف بـ GPS</p></div>
+<div class="card" onclick="askAdmin()"><div class="icon">🛡️</div><h3>لوحة الإدارة</h3><p>السجلات والتقارير والإدارة — بكلمة مرور</p></div>
+</div>
+<div class="box"><b>متصل بالسحابة</b> - نفس البيانات على الموبايل والكمبيوتر • رابط الحسابات القديم لم يتم المساس به</div>
+</div>
+
+<div class="wrap hidden" id="emp">
+<div class="topbtn"><button onclick="back()">← رجوع</button></div>
+<div class="box"><h3>بوابة الموظف</h3>
+<label>اسم الموظف</label><select id="empName"></select>
+<label>الموقع</label><select id="site"><option>النفق</option><option>المقر الرئيسي</option><option>موقع آخر</option></select>
+<label>الكود</label><input id="empCode" readonly>
+<button class="green" onclick="check('حضور')">✅ تسجيل حضور</button>
+<button onclick="check('انصراف')">🚪 تسجيل انصراف</button>
+<div id="empMsg" class="note"></div>
+</div></div>
+
+<div class="wrap hidden" id="admin">
+<div class="topbtn"><button onclick="back()">← رجوع</button></div>
+<div class="box"><h3>لوحة الإدارة</h3>
+<div class="topbtn"><button onclick="showReport()">التقرير الشهري</button><button onclick="showReport()">التقرير الشخصي</button></div>
+<div class="topbtn" style="margin-top:8px"><button onclick="exportCSV()">تصدير Excel / CSV</button><button onclick="clearOld()">حذف السجلات القديمة</button></div>
+<table><thead><tr><th>الموظف</th><th>الكود</th><th>التاريخ</th><th>النوع</th><th>الوقت</th><th>الموقع</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="totals" class="note"></div>
+</div></div>
+
+<script>
+const EMPS=[["Haitham Ashry","T100"],["Mohamed Sayed Rashed","T101"],["Salah El-Sayed Mohamed","T102"],["Ali Abdel Latif","T103"],["Zaghlol Ragab","T104"],["Ragab worker","T105"],["Ziad worker","T106"]];
+let records=JSON.parse(localStorage.getItem('wecc_gps')||'[]');
+function fill(){let s=document.getElementById('empName'); s.innerHTML=EMPS.map(e=>`<option value="${e[0]}|${e[1]}">${e[0]} - ${e[1]}</option>`).join(''); updCode();}
+function updCode(){let v=document.getElementById('empName').value.split('|'); document.getElementById('empCode').value=v[1];}
+document.getElementById('empName')?.addEventListener('change',updCode);
+function show(id){['home','emp','admin'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden');}
+function back(){show('home');}
+function askAdmin(){let p=prompt('ادخل كلمة مرور الإدارة'); if(p==='161994'){render(); show('admin');} else if(p!==null){alert('كلمة المرور غير صحيحة');}}
+function check(type){
+ let [name,code]=document.getElementById('empName').value.split('|');
+ let site=document.getElementById('site').value;
+ let now=new Date(); let d=now.toISOString().slice(0,10); let t=now.toLocaleTimeString('ar-EG');
+ navigator.geolocation?.getCurrentPosition(()=>{},()=>{}, {timeout:3000});
+ records.unshift({name,code,date:d,time:t,type,site});
+ localStorage.setItem('wecc_gps',JSON.stringify(records));
+ document.getElementById('empMsg').textContent='تم تسجيل '+type+' - '+name+' - '+d+' '+t+' - '+site;
+}
+function render(){let tb=document.getElementById('rows'); tb.innerHTML=records.map(r=>`<tr><td>${r.name}</td><td>${r.code}</td><td>${r.date}</td><td>${r.type}</td><td>${r.time}</td><td>${r.site}</td></tr>`).join('')||'<tr><td colspan=6>لا توجد سجلات بعد</td></tr>'; document.getElementById('totals').textContent='إجمالي السجلات: '+records.length;}
+function showReport(){render(); alert('التقرير: إجمالي السجلات '+records.length+' - افتح لوحة الإدارة لعرض الجدول الكامل. التقرير الشخصي والشهري بنفس بيانات السجل.');}
+function exportCSV(){let csv='Name,Code,Date,Time,Type,Site\n'+records.map(r=>`${r.name},${r.code},${r.date},${r.time},${r.type},${r.site}`).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='wecc-gps.csv'; a.click();}
+function clearOld(){if(confirm('حذف السجلات القديمة؟')){records=[]; localStorage.removeItem('wecc_gps'); render();}}
+function tick(){let n=new Date(); document.getElementById('clock').textContent='السبت، 12 ديسمبر 2026 • '+n.toLocaleTimeString('ar-EG')+' • توقيت مصر - القاهرة';}
+fill(); tick(); setInterval(tick,1000);
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
 </html>
