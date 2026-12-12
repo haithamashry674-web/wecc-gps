@@ -168,7 +168,8 @@ function saveToCloud(){
   let obj={}; records.forEach((r,i)=>{ obj['r'+Date.now()+'_'+i]=r; });
   dbRef.set(obj);
 }
-let isAdmin=false; sessionStorage.removeItem('wecc_admin'); let pendingTab=null;
+let fName='',fNameReq='';
+  let isAdmin=false; sessionStorage.removeItem('wecc_admin'); let pendingTab=null;
 let lat='',lng='',acc='';
 function $(id){return document.getElementById(id)}
 function fill(){let o=EMPS.map(e=>`<option value="${e[0]}|${e[1]}">${e[0]} - ${e[1]}</option>`).join(''); $('empName').innerHTML=o; $('mEmp').innerHTML=o; $('pEmp').innerHTML=o; upd(); render(); getGPS();}
