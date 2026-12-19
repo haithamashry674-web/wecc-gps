@@ -2134,7 +2134,7 @@ Rl(!1);
     var docRef=fs.collection('wecc_meta_cloud').doc('main');
     var pill=document.getElementById('wecc-cloud-pill');
     function setPill(t,ok){ if(!pill) return; pill.textContent=t; pill.style.borderColor=ok?'#0a8a4a':'#d4a017'; }
-    function dumpLocal(){ var o={}; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); try{ o[k]=localStorage.getItem(k); }catch(e){} } }catch(e){} return o; }
+    function dumpLocal(){ var o={}; try{ var ks=[]; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k!=='_wecc_cloud_ts') ks.push(k); } ks.sort(); ks.forEach(function(k){ try{ o[k]=localStorage.getItem(k); }catch(e){} }); }catch(e){} return o; }
     function restoreLocal(o){ try{ Object.keys(o||{}).forEach(function(k){ if(k==='_wecc_cloud_ts') return; try{ localStorage.setItem(k,o[k]); }catch(e){} }); }catch(e){} }
     var lastPush=JSON.stringify(dumpLocal());
     var loaded=false;
@@ -2143,7 +2143,7 @@ Rl(!1);
         var v=snap.data()||{};
         var local=dumpLocal();
         var localEmpty=Object.keys(local).filter(function(k){return k!=='_wecc_cloud_ts'}).length===0;
-      var cloudData=JSON.stringify(v.data||{});
+      var cloudData=JSON.stringify(Object.keys(v.data||{}).sort().reduce(function(o,k){ if(k!=='_wecc_cloud_ts') o[k]=v.data[k]; return o; },{}));
         if(localEmpty || cloudData!==lastPush){ lastPush=cloudData;
           restoreLocal(v.data||{});
           
@@ -2163,13 +2163,13 @@ Rl(!1);
       if(!loaded) return;
       if(!snap.exists) return;
       var v=snap.data()||{};
-      var cloudData=JSON.stringify(v.data||{});
+      var cloudData=JSON.stringify(Object.keys(v.data||{}).sort().reduce(function(o,k){ if(k!=='_wecc_cloud_ts') o[k]=v.data[k]; return o; },{}));
       if(cloudData!==lastPush){ lastPush=cloudData;
         restoreLocal(v.data||{});
         
         setPill('☁️ وصلت بيانات جديدة من جهاز تاني ✅', true);
         if(reloadTimer) clearTimeout(reloadTimer);
-        reloadTimer=setTimeout(function(){ location.reload(); }, 1000);
+        reloadTimer=setTimeout(function(){ var t=document.body.innerText||''; if(t.indexOf('طلبات المراجعة')!==-1 && t.indexOf('التقرير الشهري')!==-1){ setPill('☁️ وصلت بيانات جديدة - هتظهر لما ترجع للرئيسية', true); return; } location.reload(); }, 1000);
       }
     }, function(){});
     setInterval(function(){
