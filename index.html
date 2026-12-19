@@ -2143,10 +2143,10 @@ Rl(!1);
         var v=snap.data()||{};
         var local=dumpLocal();
         var localEmpty=Object.keys(local).filter(function(k){return k!=='_wecc_cloud_ts'}).length===0;
-        var cloudTs=v.ts||0, localTs=parseInt(localStorage.getItem('_wecc_cloud_ts')||'0',10)||0;
-        if(localEmpty || cloudTs>localTs){
+      var cloudData=JSON.stringify(v.data||{});
+        if(localEmpty || cloudData!==lastPush){ lastPush=cloudData;
           restoreLocal(v.data||{});
-          try{ localStorage.setItem('_wecc_cloud_ts', String(cloudTs)); }catch(e){}
+          
           if(!sessionStorage.getItem('_wecc_cloud_reloaded')){
             sessionStorage.setItem('_wecc_cloud_reloaded','1');
             setPill('☁️ تم تحميل بيانات السحابة ✅ - Firestore', true);
@@ -2163,27 +2163,27 @@ Rl(!1);
       if(!loaded) return;
       if(!snap.exists) return;
       var v=snap.data()||{};
-      var cloudTs=v.ts||0, localTs=parseInt(localStorage.getItem('_wecc_cloud_ts')||'0',10)||0;
-      if(cloudTs>localTs+1000){
+      var cloudData=JSON.stringify(v.data||{});
+      if(cloudData!==lastPush){ lastPush=cloudData;
         restoreLocal(v.data||{});
-        try{ localStorage.setItem('_wecc_cloud_ts', String(cloudTs)); }catch(e){}
+        
         setPill('☁️ وصلت بيانات جديدة من جهاز تاني ✅', true);
         if(reloadTimer) clearTimeout(reloadTimer);
         reloadTimer=setTimeout(function(){ location.reload(); }, 1000);
       }
     }, function(){});
     setInterval(function(){
-      try{
+      if(!loaded) return; try{
         var cur=JSON.stringify(dumpLocal());
         if(cur!==lastPush){
-          lastPush=cur;
+          
           var ts=Date.now();
-          try{ localStorage.setItem('_wecc_cloud_ts', String(ts)); }catch(e){}
-          docRef.set({ts:ts, data:dumpLocal(), updatedAt:new Date().toISOString()}).catch(function(){});
+          
+          docRef.set({ts:ts, data:dumpLocal(), updatedAt:new Date().toISOString()}).then(function(){lastPush=cur;}).catch(function(){setPill('☁️ الحفظ في السحابة فشل - بيحاول تاني',false);});
         }
       }catch(e){}
     }, 4000);
-    window.addEventListener('pagehide', function(){ try{ docRef.set({ts:Date.now(), data:dumpLocal(), updatedAt:new Date().toISOString()}); }catch(e){} });
+    
   }catch(e){ var p=document.getElementById('wecc-cloud-pill'); if(p) p.textContent='☁️ السحابة غير متصلة - الحفظ على الجهاز'; }
 })();
 </script>
@@ -2211,7 +2211,7 @@ window.WECC_SEED = [{"name": "زغلول رجب", "code": "T104", "date": "2026-
       var key='wecc_attendance_seed_v1';
       localStorage.setItem(key, JSON.stringify(list));
       localStorage.setItem('wecc_seed_count', String(list.length));
-      localStorage.setItem('_wecc_cloud_ts', String(Date.now()));
+      
       // 2) Firestore - عشان السحابة
       if(window.firebase && firebase.firestore){
         var db=firebase.firestore();
